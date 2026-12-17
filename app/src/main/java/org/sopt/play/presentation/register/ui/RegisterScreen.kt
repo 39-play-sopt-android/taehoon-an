@@ -47,7 +47,7 @@ fun RegisterRoute(
             as PlayApplication
 
     val factory = remember(application) {
-        RegisterViewModelFactory(application.loginManager)
+        RegisterViewModelFactory(application.authManager)
     }
 
     RegisterRouteContent(

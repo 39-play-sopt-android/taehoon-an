@@ -51,7 +51,7 @@ fun SearchRoute(
 
     val factory = remember(application) {
         SearchViewModelFactory(
-            loginManager = application.loginManager,
+            authManager = application.authManager,
             repository = application.searchRepository
         )
     }
@@ -172,10 +172,10 @@ fun SearchRouteContent(
         ) {
             PlaySoptModal(
                 title = "게시글을 삭제할까요?",
-                onCancel = {
+                onLeftClick = {
                     viewModel.onAction(SearchAction.PostModalDismissed)
                 },
-                onConfirm = {
+                onRightClick = {
                     viewModel.onAction(SearchAction.DeleteConfirmed)
                 },
                 modifier = Modifier.padding(horizontal = 36.dp)

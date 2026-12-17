@@ -12,13 +12,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.sopt.play.core.local.login.LoginManager
+import org.sopt.play.core.local.login.AuthManager
 import org.sopt.play.data.repository.login.LoginRepository
 import org.sopt.play.presentation.login.model.LoginInput
 import java.io.IOException
 
 class LoginViewModel(
-    private val accountManager: LoginManager,
+    private val accountManager: AuthManager,
     private val loginRepository: LoginRepository,
 ) : ViewModel() {
     val emailState = TextFieldState()

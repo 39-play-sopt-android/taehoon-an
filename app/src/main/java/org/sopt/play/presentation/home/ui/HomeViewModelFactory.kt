@@ -2,10 +2,10 @@ package org.sopt.play.presentation.home.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import org.sopt.play.core.local.login.LoginManager
+import org.sopt.play.core.local.login.AuthManager
 
 class HomeViewModelFactory(
-    private val accountManager: LoginManager,
+    private val accountManager: AuthManager,
 ) : ViewModelProvider.Factory {
 
     override fun <T : ViewModel> create(modelClass: Class<T>): T {

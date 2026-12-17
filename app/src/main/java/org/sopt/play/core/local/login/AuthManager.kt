@@ -7,12 +7,12 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.first
 
-private val Context.loginDataStore by preferencesDataStore(
-    name = "login_storage",
+private val Context.authDataStore by preferencesDataStore(
+    name = "auth_storage",
 )
 
-class LoginManager(context: Context) {
-    private val dataStore = context.applicationContext.loginDataStore
+class AuthManager(context: Context) {
+    private val dataStore = context.applicationContext.authDataStore
 
     private object Keys {
         val ID = stringPreferencesKey("id")

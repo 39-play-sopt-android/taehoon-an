@@ -2,11 +2,11 @@ package org.sopt.play.presentation.search.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import org.sopt.play.core.local.login.LoginManager
+import org.sopt.play.core.local.login.AuthManager
 import org.sopt.play.data.repository.search.SearchRepository
 
 class SearchViewModelFactory(
-    private val loginManager: LoginManager,
+    private val authManager: AuthManager,
     private val repository: SearchRepository,
 ) : ViewModelProvider.Factory {
 
@@ -14,7 +14,7 @@ class SearchViewModelFactory(
         if (modelClass == SearchViewModel::class.java) {
             @Suppress("UNCHECKED_CAST")
             return SearchViewModel(
-                loginManager,
+                authManager,
                 repository
             ) as T
         }

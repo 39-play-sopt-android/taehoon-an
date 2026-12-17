@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.sopt.play.core.local.login.LoginManager
+import org.sopt.play.core.local.login.AuthManager
 import org.sopt.play.data.dto.search.request.PostCreateRequest
 import org.sopt.play.data.dto.search.request.PostEditRequest
 import org.sopt.play.data.repository.search.SearchRepository
@@ -23,7 +23,7 @@ import org.sopt.play.presentation.search.state.SearchUiState
 import kotlin.coroutines.cancellation.CancellationException
 
 class SearchViewModel(
-    private val loginManager: LoginManager,
+    private val authManager: AuthManager,
     private val repository: SearchRepository
 ) : ViewModel() {
 
@@ -100,7 +100,7 @@ class SearchViewModel(
         mutationJob = viewModelScope.launch {
             try {
                 if (editingPostId == null) {
-                    val author = loginManager.getName()
+                    val author = authManager.getName()
 
                     if (author.isNullOrBlank()) {
                         _uiState.update {

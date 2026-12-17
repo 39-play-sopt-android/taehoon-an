@@ -1,6 +1,6 @@
 package org.sopt.play.data.repository.search
 
-import org.sopt.play.core.local.login.LoginManager
+import org.sopt.play.core.local.login.AuthManager
 import org.sopt.play.data.datasource.search.SearchDataSource
 import org.sopt.play.data.dto.search.request.PostCreateRequest
 import org.sopt.play.data.dto.search.request.PostEditRequest
@@ -10,7 +10,7 @@ import org.sopt.play.data.model.search.PostPage
 
 class SearchRepositoryImpl(
     private val dataSource: SearchDataSource,
-    private val loginManager: LoginManager
+    private val authManager: AuthManager
 ) : SearchRepository {
 
     override suspend fun getPosts(
@@ -27,7 +27,7 @@ class SearchRepositoryImpl(
     override suspend fun createPost(
         request: PostCreateRequest,
     ): Post {
-        val authorizationCode = loginManager.getAuthorizationCode()
+        val authorizationCode = authManager.getAuthorizationCode()
             ?: throw IllegalStateException("인증 코드가 없습니다.")
 
         return dataSource.createPost(
@@ -40,7 +40,7 @@ class SearchRepositoryImpl(
         postId: Long,
         request: PostEditRequest,
     ): Post {
-        val authorizationCode = loginManager.getAuthorizationCode()
+        val authorizationCode = authManager.getAuthorizationCode()
             ?: throw IllegalStateException("인증 코드가 없습니다.")
 
         return dataSource.editPost(
@@ -54,7 +54,7 @@ class SearchRepositoryImpl(
     override suspend fun deletePost(
         postId: Long
     ) {
-        val authorizationCode = loginManager.getAuthorizationCode()
+        val authorizationCode = authManager.getAuthorizationCode()
             ?: throw IllegalStateException("인증 코드가 없습니다.")
 
         dataSource.deletePost(

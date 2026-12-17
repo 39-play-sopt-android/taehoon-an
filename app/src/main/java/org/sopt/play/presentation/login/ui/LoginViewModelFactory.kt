@@ -2,11 +2,11 @@ package org.sopt.play.presentation.login.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import org.sopt.play.core.local.login.LoginManager
+import org.sopt.play.core.local.login.AuthManager
 import org.sopt.play.data.repository.login.LoginRepository
 
 class LoginViewModelFactory(
-    private val loginManager: LoginManager,
+    private val authManager: AuthManager,
     private val repository: LoginRepository
 ) : ViewModelProvider.Factory {
 
@@ -14,7 +14,7 @@ class LoginViewModelFactory(
         if (modelClass.isAssignableFrom(LoginViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
             return LoginViewModel(
-                loginManager,
+                authManager,
                 repository
             ) as T
         }

@@ -49,7 +49,7 @@ fun LoginRoute(
 
     val factory = remember(application) {
         LoginViewModelFactory(
-            application.loginManager,
+            application.authManager,
             application.loginRepository
             )
     }

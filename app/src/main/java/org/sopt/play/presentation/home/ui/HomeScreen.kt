@@ -38,7 +38,7 @@ fun HomeRoute(
             as PlayApplication
 
     val factory = remember(application) {
-        HomeViewModelFactory(application.loginManager)
+        HomeViewModelFactory(application.authManager)
     }
 
     HomeRouteContent(
