@@ -24,11 +24,11 @@ import org.sopt.play.core.designsystem.theme.PlaySoptTheme
 @Composable
 fun PlaySoptModal(
     title: String,
-    onCancel: () -> Unit,
-    onConfirm: () -> Unit,
+    onLeftClick: () -> Unit,
+    onRightClick: () -> Unit,
     modifier: Modifier = Modifier,
-    cancelText: String = "취소",
-    confirmText: String = "삭제",
+    leftText: String = "취소",
+    rightText: String = "삭제",
 ) {
     Column(
         modifier = modifier
@@ -49,15 +49,15 @@ fun PlaySoptModal(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             PlaySoptButton(
-                text = cancelText,
-                onClick = onCancel,
+                text = leftText,
+                onClick = onLeftClick,
                 modifier = Modifier.weight(1f),
-                type = PlaySoptButtonType.CANCEL,
+                type = PlaySoptButtonType.SECONDARY,
             )
 
             PlaySoptButton(
-                text = confirmText,
-                onClick = onConfirm,
+                text = rightText,
+                onClick = onRightClick,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -71,8 +71,8 @@ private fun PlaySoptModalPreview() {
         Box(modifier = Modifier.background(color = Color.Black)) {
             PlaySoptModal(
                 title = "게시글을 삭제할까요?",
-                onCancel = {},
-                onConfirm = {},
+                onLeftClick = {},
+                onRightClick = {},
                 modifier = Modifier.width(288.dp)
             )
         }

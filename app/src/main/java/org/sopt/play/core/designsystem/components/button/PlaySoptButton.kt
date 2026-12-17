@@ -20,21 +20,21 @@ import org.sopt.play.core.designsystem.theme.PlaySoptTheme
 import org.sopt.play.core.util.noRippleClickable
 
 enum class PlaySoptButtonType {
-    DEFAULT,
-    CANCEL;
+    PRIMARY,
+    SECONDARY;
 
     val backgroundColor: Color
         @Composable
         get() = when (this) {
-            DEFAULT -> PlaySoptTheme.colors.black
-            CANCEL -> PlaySoptTheme.colors.gray1
+            PRIMARY -> PlaySoptTheme.colors.black
+            SECONDARY -> PlaySoptTheme.colors.gray1
         }
 
     val textColor: Color
         @Composable
         get() = when (this) {
-            DEFAULT -> PlaySoptTheme.colors.gray1
-            CANCEL -> PlaySoptTheme.colors.gray5
+            PRIMARY -> PlaySoptTheme.colors.gray1
+            SECONDARY -> PlaySoptTheme.colors.gray5
         }
 }
 
@@ -43,7 +43,7 @@ fun PlaySoptButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    type: PlaySoptButtonType = PlaySoptButtonType.DEFAULT,
+    type: PlaySoptButtonType = PlaySoptButtonType.PRIMARY,
     enabled: Boolean = true,
 ) {
     val backgroundColor = if (enabled) type.backgroundColor else PlaySoptTheme.colors.gray1
@@ -94,7 +94,7 @@ private fun PlaySoptButtonPreview() {
             PlaySoptButton(
                 text = "로그인",
                 onClick = {},
-                type = PlaySoptButtonType.CANCEL,
+                type = PlaySoptButtonType.SECONDARY,
                 enabled = true,
             )
         }
