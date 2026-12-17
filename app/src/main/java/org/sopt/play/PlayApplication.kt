@@ -4,11 +4,11 @@ import android.app.Application
 import org.sopt.play.core.local.login.AuthManager
 import org.sopt.play.data.client.RetrofitClient
 import org.sopt.play.data.datasource.login.LoginDataSource
-import org.sopt.play.data.datasource.search.SearchDataSource
+import org.sopt.play.data.datasource.post.PostDataSource
 import org.sopt.play.data.repository.login.LoginRepository
 import org.sopt.play.data.repository.login.LoginRepositoryImpl
-import org.sopt.play.data.repository.search.SearchRepository
-import org.sopt.play.data.repository.search.SearchRepositoryImpl
+import org.sopt.play.data.repository.post.PostRepository
+import org.sopt.play.data.repository.post.PostRepositoryImpl
 
 class PlayApplication : Application() {
     val authManager: AuthManager by lazy {
@@ -21,8 +21,8 @@ class PlayApplication : Application() {
         )
     }
 
-    private val searchDataSource by lazy {
-        SearchDataSource(
+    private val postDataSource by lazy {
+        PostDataSource(
             service = RetrofitClient.searchService
         )
     }
@@ -33,9 +33,9 @@ class PlayApplication : Application() {
         )
     }
 
-    val searchRepository: SearchRepository by lazy {
-        SearchRepositoryImpl(
-            dataSource = searchDataSource,
+    val postRepository: PostRepository by lazy {
+        PostRepositoryImpl(
+            dataSource = postDataSource,
             authManager = authManager
         )
     }

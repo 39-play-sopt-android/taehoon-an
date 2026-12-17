@@ -1,4 +1,4 @@
-package org.sopt.play.data.model.search
+package org.sopt.play.data.model.post
 
 data class Post(
     val id: Long,

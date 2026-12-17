@@ -14,9 +14,9 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.sopt.play.core.local.login.AuthManager
-import org.sopt.play.data.dto.search.request.PostCreateRequest
-import org.sopt.play.data.dto.search.request.PostEditRequest
-import org.sopt.play.data.repository.search.SearchRepository
+import org.sopt.play.data.dto.post.request.PostCreateRequest
+import org.sopt.play.data.dto.post.request.PostEditRequest
+import org.sopt.play.data.repository.post.PostRepository
 import org.sopt.play.presentation.search.state.SearchAction
 import org.sopt.play.presentation.search.state.SearchEffect
 import org.sopt.play.presentation.search.state.SearchUiState
@@ -24,7 +24,7 @@ import kotlin.coroutines.cancellation.CancellationException
 
 class SearchViewModel(
     private val authManager: AuthManager,
-    private val repository: SearchRepository
+    private val repository: PostRepository
 ) : ViewModel() {
 
     val searchState = TextFieldState()

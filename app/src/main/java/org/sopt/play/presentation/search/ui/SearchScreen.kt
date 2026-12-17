@@ -33,7 +33,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.sopt.play.PlayApplication
 import org.sopt.play.core.designsystem.components.modal.PlaySoptModal
 import org.sopt.play.core.designsystem.theme.PlaySoptTheme
-import org.sopt.play.data.model.search.Post
+import org.sopt.play.data.model.post.Post
 import org.sopt.play.presentation.search.component.bottomsheet.PlaySoptBottomSheet
 import org.sopt.play.presentation.search.component.card.PlaySoptSearchScreenCard
 import org.sopt.play.presentation.search.component.floatingbutton.PlaySoptFloatingButton
@@ -52,7 +52,7 @@ fun SearchRoute(
     val factory = remember(application) {
         SearchViewModelFactory(
             authManager = application.authManager,
-            repository = application.searchRepository
+            repository = application.postRepository
         )
     }
 

@@ -1,4 +1,4 @@
-package org.sopt.play.data.dto.search.response
+package org.sopt.play.data.dto.post.response
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

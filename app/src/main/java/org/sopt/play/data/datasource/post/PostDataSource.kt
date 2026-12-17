@@ -1,13 +1,13 @@
-package org.sopt.play.data.datasource.search
+package org.sopt.play.data.datasource.post
 
 import org.sopt.play.data.dto.BaseResponse
-import org.sopt.play.data.dto.search.request.PostCreateRequest
-import org.sopt.play.data.dto.search.request.PostEditRequest
-import org.sopt.play.data.dto.search.response.PostResponse
-import org.sopt.play.data.dto.search.response.PostSliceResponse
+import org.sopt.play.data.dto.post.request.PostCreateRequest
+import org.sopt.play.data.dto.post.request.PostEditRequest
+import org.sopt.play.data.dto.post.response.PostResponse
+import org.sopt.play.data.dto.post.response.PostSliceResponse
 import org.sopt.play.data.service.SearchService
 
-class SearchDataSource(
+class PostDataSource(
     private val service: SearchService,
 ) {
     suspend fun getPosts(

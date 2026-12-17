@@ -1,6 +1,6 @@
 package org.sopt.play.presentation.search.state
 
-import org.sopt.play.data.model.search.Post
+import org.sopt.play.data.model.post.Post
 
 data class SearchUiState(
     val isLoading: Boolean = false,

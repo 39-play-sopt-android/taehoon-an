@@ -1,10 +1,10 @@
 package org.sopt.play.data.service
 
 import org.sopt.play.data.dto.BaseResponse
-import org.sopt.play.data.dto.search.request.PostCreateRequest
-import org.sopt.play.data.dto.search.request.PostEditRequest
-import org.sopt.play.data.dto.search.response.PostResponse
-import org.sopt.play.data.dto.search.response.PostSliceResponse
+import org.sopt.play.data.dto.post.request.PostCreateRequest
+import org.sopt.play.data.dto.post.request.PostEditRequest
+import org.sopt.play.data.dto.post.response.PostResponse
+import org.sopt.play.data.dto.post.response.PostSliceResponse
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET

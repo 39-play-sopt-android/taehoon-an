@@ -1,9 +1,9 @@
-package org.sopt.play.data.mapper.search
+package org.sopt.play.data.mapper.post
 
-import org.sopt.play.data.dto.search.response.PostResponse
-import org.sopt.play.data.dto.search.response.PostSliceResponse
-import org.sopt.play.data.model.search.Post
-import org.sopt.play.data.model.search.PostPage
+import org.sopt.play.data.dto.post.response.PostResponse
+import org.sopt.play.data.dto.post.response.PostSliceResponse
+import org.sopt.play.data.model.post.Post
+import org.sopt.play.data.model.post.PostPage
 
 fun PostResponse.toModel(): Post {
     return Post(

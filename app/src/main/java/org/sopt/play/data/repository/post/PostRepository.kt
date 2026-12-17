@@ -1,11 +1,11 @@
-package org.sopt.play.data.repository.search
+package org.sopt.play.data.repository.post
 
-import org.sopt.play.data.dto.search.request.PostCreateRequest
-import org.sopt.play.data.dto.search.request.PostEditRequest
-import org.sopt.play.data.model.search.Post
-import org.sopt.play.data.model.search.PostPage
+import org.sopt.play.data.dto.post.request.PostCreateRequest
+import org.sopt.play.data.dto.post.request.PostEditRequest
+import org.sopt.play.data.model.post.Post
+import org.sopt.play.data.model.post.PostPage
 
-interface SearchRepository {
+interface PostRepository {
     suspend fun getPosts(
         keyword: String?,
         cursor: Long?,

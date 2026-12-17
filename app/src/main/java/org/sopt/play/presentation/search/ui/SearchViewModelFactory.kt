@@ -3,11 +3,11 @@ package org.sopt.play.presentation.search.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import org.sopt.play.core.local.login.AuthManager
-import org.sopt.play.data.repository.search.SearchRepository
+import org.sopt.play.data.repository.post.PostRepository
 
 class SearchViewModelFactory(
     private val authManager: AuthManager,
-    private val repository: SearchRepository,
+    private val repository: PostRepository,
 ) : ViewModelProvider.Factory {
 
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
