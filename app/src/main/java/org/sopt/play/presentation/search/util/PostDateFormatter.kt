@@ -21,19 +21,19 @@ object PostDateFormatter {
     private val zone = ZoneId.of("Asia/Seoul")
 
     @RequiresApi(Build.VERSION_CODES.O)
-    fun format(value: String): String {
-        if (value.isBlank()) return "-"
+    fun formatOrNull(value: String): String? {
+        if (value.isBlank()) return null
 
         return try {
             OffsetDateTime.parse(value)
                 .atZoneSameInstant(zone)
                 .format(formatter)
-        } catch (e: DateTimeParseException) {
+        } catch (_: DateTimeParseException) {
             try {
                 LocalDateTime.parse(value)
                     .format(formatter)
-            } catch (e: DateTimeParseException) {
-                "-"
+            } catch (_: DateTimeParseException) {
+                null
             }
         }
     }

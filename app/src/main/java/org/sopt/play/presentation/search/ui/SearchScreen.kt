@@ -229,7 +229,7 @@ fun SearchScreen(
                         title = post.title,
                         content = post.content,
                         author = post.author,
-                        createdAt = PostDateFormatter.format(post.createdAt),
+                        createdAt = PostDateFormatter.formatOrNull(post.createdAt) ?: "-",
                         onClick = { onCardClick(post.id) },
                         onLongClick = { onCardLongClick(post.id) },
                         modifier = Modifier.fillMaxWidth(),
