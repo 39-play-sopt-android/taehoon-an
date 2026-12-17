@@ -6,12 +6,16 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.sopt.play.BuildConfig
+import org.sopt.play.core.local.login.AuthManager
+import org.sopt.play.data.client.interceptor.AuthInterceptor
 import org.sopt.play.data.service.LoginService
 import org.sopt.play.data.service.SearchService
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
-object RetrofitClient {
+class RetrofitClient(
+    authManager: AuthManager
+    ) {
     private val baseUrl = BuildConfig.BASE_URL
     private val json = Json {
         ignoreUnknownKeys = true
@@ -30,6 +34,7 @@ object RetrofitClient {
     }
 
     private val client = OkHttpClient.Builder()
+        .addInterceptor(AuthInterceptor(authManager))
         .addInterceptor { chain ->
             if (
                 chain.request().url.encodedPath

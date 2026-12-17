@@ -15,15 +15,19 @@ class PlayApplication : Application() {
         AuthManager(applicationContext)
     }
 
+    private val retrofitClient by lazy {
+        RetrofitClient(authManager)
+    }
+
     private val loginDataSource by lazy {
         LoginDataSource(
-            service = RetrofitClient.loginService
+            service = retrofitClient.loginService
         )
     }
 
     private val postDataSource by lazy {
         PostDataSource(
-            service = RetrofitClient.searchService
+            service = retrofitClient.searchService
         )
     }
 
@@ -36,7 +40,6 @@ class PlayApplication : Application() {
     val postRepository: PostRepository by lazy {
         PostRepositoryImpl(
             dataSource = postDataSource,
-            authManager = authManager
         )
     }
 }

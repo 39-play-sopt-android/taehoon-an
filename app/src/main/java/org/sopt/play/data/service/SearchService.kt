@@ -8,7 +8,7 @@ import org.sopt.play.data.dto.post.response.PostSliceResponse
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
-import retrofit2.http.Header
+import retrofit2.http.Headers
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
@@ -22,22 +22,22 @@ interface SearchService {
         @Query("size") size: Int? = null
     ): BaseResponse<PostSliceResponse>
 
+    @Headers("Requires-Auth: true")
     @POST("posts")
     suspend fun createPost(
-        @Header("Authorization") authorizationCode: String,
         @Body request: PostCreateRequest
     ) : BaseResponse<PostResponse>
 
+    @Headers("Requires-Auth: true")
     @PUT("posts/{postId}")
     suspend fun editPost(
-        @Header("Authorization") authorizationCode: String,
         @Path ("postId") postId: Long,
         @Body request: PostEditRequest
     ) : BaseResponse<PostResponse>
 
+    @Headers("Requires-Auth: true")
     @DELETE("posts/{postId}")
     suspend fun deletePost(
-        @Header("Authorization") authorizationCode: String,
         @Path ("postId") postId: Long,
     ) : BaseResponse<String>
 }
