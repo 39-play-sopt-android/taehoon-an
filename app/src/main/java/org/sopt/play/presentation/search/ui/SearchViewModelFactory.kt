@@ -1,0 +1,26 @@
+package org.sopt.play.presentation.search.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import org.sopt.play.core.local.login.AuthManager
+import org.sopt.play.data.repository.post.PostRepository
+
+class SearchViewModelFactory(
+    private val authManager: AuthManager,
+    private val repository: PostRepository,
+) : ViewModelProvider.Factory {
+
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass == SearchViewModel::class.java) {
+            @Suppress("UNCHECKED_CAST")
+            return SearchViewModel(
+                authManager,
+                repository
+            ) as T
+        }
+
+        throw IllegalArgumentException(
+            "지원하지 않는 ViewModel: ${modelClass.name}",
+        )
+    }
+}
